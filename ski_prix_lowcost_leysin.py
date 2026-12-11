@@ -381,4 +381,3 @@ Réponds en français, clair et utile. Ne calcule pas de longueur de ski."""
 
 st.markdown("---")
 st.caption("Low-Cost-Ski Leysin • 1854 Leysin • +41 77 512 43 91 • 9h–21h 7j/7 • Estimation indicative uniquement")
-"""

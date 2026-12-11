@@ -1,0 +1,384 @@
+import streamlit as st
+from groq import Groq
+import urllib.parse
+from datetime import datetime, date
+
+# Configuration de la page
+st.set_page_config(
+    page_title="PRIX DE MES SKIS – Low-Cost-Ski Leysin",
+    page_icon="⛷️",
+    layout="wide",
+    initial_sidebar_state="collapsed"
+)
+
+# Couleurs style Low-Cost-Ski (bleu alpin, blanc, accents)
+st.markdown("""
+<style>
+    .stApp {
+        background-color: #f0f7fb;
+    }
+    .main-header {
+        background: linear-gradient(135deg, #0077b6 0%, #023e8a 100%);
+        color: white;
+        padding: 1.5rem 2rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+    .main-header h1 {
+        margin: 0;
+        font-size: 2.2rem;
+        font-weight: 700;
+    }
+    .main-header p {
+        margin: 0.3rem 0 0 0;
+        opacity: 0.95;
+        font-size: 1.1rem;
+    }
+    .price-box {
+        background: white;
+        border: 2px solid #0077b6;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin: 1rem 0;
+        box-shadow: 0 4px 12px rgba(0,119,182,0.15);
+    }
+    .donation-box {
+        background: #e8f5e9;
+        border-left: 5px solid #2e7d32;
+        padding: 1.2rem;
+        border-radius: 8px;
+        margin: 1rem 0;
+    }
+    .stButton > button {
+        background-color: #0077b6;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 0.6rem 1.5rem;
+        font-weight: 600;
+    }
+    .stButton > button:hover {
+        background-color: #023e8a;
+        color: white;
+    }
+    .whatsapp-btn {
+        background-color: #25D366 !important;
+        color: white !important;
+    }
+    .section-title {
+        color: #023e8a;
+        border-bottom: 2px solid #90e0ef;
+        padding-bottom: 0.4rem;
+        margin-top: 1.5rem;
+    }
+</style>
+""", unsafe_allow_html=True)
+
+# Header
+st.markdown("""
+<div class="main-header">
+    <h1>⛷️ PRIX DE MES SKIS sur internet (indicatif)</h1>
+    <p>Prix et valeur marché selon l'état résiduel – Low-Cost-Ski Leysin</p>
+</div>
+""", unsafe_allow_html=True)
+
+# Navigation
+tab1, tab2, tab3 = st.tabs(["📊 Calculateur de prix", "♻️ Donner / Remettre les skis", "💬 Conseiller IA"])
+
+# ==================== ONGLET 1 : CALCULATEUR ====================
+with tab1:
+    st.markdown('<h3 class="section-title">Évaluez la valeur marché de vos skis</h3>', unsafe_allow_html=True)
+    st.caption("Estimation indicative basée sur l'âge, l'état et les prix du marché suisse (Ricardo, Anibis, Tutti). Prix en CHF.")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        marque = st.selectbox(
+            "Marque des skis",
+            ["Stöckli", "Atomic", "Salomon", "Rossignol", "Head", "Völkl", "Fischer", 
+             "Blizzard", "K2", "Nordica", "Dynastar", "Elan", "Movement", "Autre"]
+        )
+        modele = st.text_input("Modèle (ex: Laser SC, Supershape, Hero…)")
+        style = st.selectbox(
+            "Style de skis",
+            ["Piste / Carving", "All-mountain", "Slalom", "GS / Géant", 
+             "Freestyle / Park", "Freeride / Hors-piste", "Randonnée / Touring", "Enfant"]
+        )
+        rayon = st.select_slider(
+            "Rayon (m)",
+            options=[8, 10, 12, 13, 14, 15, 16, 17, 18, 19, "Autre / inconnu"],
+            value=14
+        )
+        annee = st.selectbox("Acheté en", list(range(2026, 2009, -1)))
+
+    with col2:
+        prix_neuf = st.number_input("Prix d'achat neuf (CHF)", min_value=0, max_value=2500, value=450, step=10)
+        carres = st.selectbox(
+            "Carres aiguisées",
+            ["100% (parfaites)", "80%", "50%", "Non aiguisées", "Rouillées"]
+        )
+        semelle = st.selectbox("Semelle", ["Refaite", "Bonne", "À refaire"])
+        dessus = st.selectbox(
+            "Dessus des skis",
+            ["Comme neuf", "Bon", "Légèrement abîmé", "Abîmé"]
+        )
+        marque_fixation = st.text_input("Marque fixation (ex: Marker, Look, Tyrolia…)")
+
+    prix_souhaite = st.number_input(
+        "Combien souhaitez-vous en retirer ? (CHF) – laissez 0 si don",
+        min_value=0, max_value=2000, value=0, step=5
+    )
+
+    don = st.checkbox(
+        "Je préfère faire un don (valeur à 0 CHF pour moi – les données sont conservées pour Low-Cost-Ski)",
+        value=False
+    )
+
+    if st.button("Calculer le prix occasion estimé", type="primary"):
+        # Calcul de l'estimation
+        age = 2026 - annee
+        if prix_neuf <= 0:
+            # Estimation de base selon marque si pas de prix neuf
+            base = 280
+            if marque == "Stöckli":
+                base = 380
+            elif marque in ["Atomic", "Völkl", "Blizzard"]:
+                base = 320
+            elif marque in ["Salomon", "Rossignol", "Head"]:
+                base = 280
+            else:
+                base = 250
+        else:
+            base = prix_neuf
+
+        # Dépréciation par âge
+        if age <= 1:
+            coef_age = 0.62
+        elif age == 2:
+            coef_age = 0.48
+        elif age == 3:
+            coef_age = 0.38
+        elif age <= 5:
+            coef_age = 0.28
+        elif age <= 8:
+            coef_age = 0.18
+        else:
+            coef_age = 0.12
+
+        prix_estime = base * coef_age
+
+        # Multiplicateurs état
+        coef_carres = {"100% (parfaites)": 1.0, "80%": 0.92, "50%": 0.78, "Non aiguisées": 0.62, "Rouillées": 0.45}
+        coef_semelle = {"Refaite": 1.0, "Bonne": 0.95, "À refaire": 0.78}
+        coef_dessus = {"Comme neuf": 1.0, "Bon": 0.96, "Légèrement abîmé": 0.85, "Abîmé": 0.70}
+
+        prix_estime *= coef_carres.get(carres, 0.8)
+        prix_estime *= coef_semelle.get(semelle, 0.9)
+        prix_estime *= coef_dessus.get(dessus, 0.9)
+
+        # Ajustement style
+        if style in ["Slalom", "GS / Géant"]:
+            prix_estime *= 1.05
+        elif style in ["Freeride / Hors-piste", "Freestyle / Park"]:
+            prix_estime *= 0.95
+
+        prix_estime = max(20, min(800, prix_estime))
+        prix_bas = int(prix_estime * 0.85)
+        prix_haut = int(prix_estime * 1.15)
+
+        st.session_state["estimation"] = {
+            "marque": marque, "modele": modele, "style": style, "rayon": rayon,
+            "annee": annee, "prix_neuf": prix_neuf, "carres": carres, "semelle": semelle,
+            "dessus": dessus, "fixation": marque_fixation, "prix_bas": prix_bas,
+            "prix_haut": prix_haut, "prix_souhaite": prix_souhaite, "don": don
+        }
+
+        st.markdown('<div class="price-box">', unsafe_allow_html=True)
+        if don or prix_souhaite == 0:
+            st.success("**Option don sélectionnée** – valeur indiquée à 0 CHF pour vous.")
+            st.markdown("Les caractéristiques sont conservées. Passez à l'onglet **Donner / Remettre les skis** pour finaliser via WhatsApp.")
+        else:
+            st.markdown(f"### Prix occasion estimé : **{prix_bas} – {prix_haut} CHF**")
+            st.caption("Fourchette indicative selon état et marché suisse actuel.")
+            if prix_souhaite > 0:
+                if prix_souhaite > prix_haut:
+                    st.warning(f"Votre prix souhaité ({prix_souhaite} CHF) est au-dessus de la fourchette marché.")
+                elif prix_souhaite < prix_bas:
+                    st.info(f"Votre prix souhaité ({prix_souhaite} CHF) est attractif par rapport au marché.")
+                else:
+                    st.success(f"Votre prix souhaité ({prix_souhaite} CHF) est dans la fourchette réaliste.")
+
+        # Liens recherche marché
+        query = f"{marque} {modele}".strip()
+        query_enc = urllib.parse.quote(query)
+        st.markdown("#### Recherches marché Suisse")
+        st.markdown(f"""
+        - [Ricardo.ch – skis {marque}](https://www.ricardo.ch/fr/s/{query_enc}/)
+        - [Anibis.ch – recherche](https://www.anibis.ch/fr/recherche?q={query_enc}&category=ski)
+        - [Tutti.ch](https://www.tutti.ch/fr/q/{query_enc}/ak-ski)
+        """)
+        st.markdown("</div>", unsafe_allow_html=True)
+
+        st.markdown("""
+        <div class="donation-box">
+        <strong>Envie de vous en débarrasser simplement ?</strong><br>
+        Plutôt que de chercher un acheteur, vous pouvez donner une seconde vie à vos skis chez Low-Cost-Ski Leysin 
+        (utilisation ski ou autre : décoration, meubles, chaises…). 
+        Passez à l'onglet suivant pour faire un don sans contrepartie.
+        </div>
+        """, unsafe_allow_html=True)
+
+# ==================== ONGLET 2 : DON / CONTACT ====================
+with tab2:
+    st.markdown('<h3 class="section-title">Donner ou remettre vos skis à Low-Cost-Ski</h3>', unsafe_allow_html=True)
+    
+    est = st.session_state.get("estimation", {})
+    
+    if est:
+        st.info(f"Caractéristiques reprises : {est.get('marque','')} {est.get('modele','')} ({est.get('annee','')}) – {est.get('style','')}")
+    else:
+        st.caption("Vous pouvez remplir les infos ici ou d'abord passer par le calculateur.")
+
+    st.markdown("""
+    **Texte type pour le don :**  
+    « Finalement j'aimerais faire un don de mes skis/snowboards/boots/chaussures de skis/raquettes/casques/bâtons/lunettes…etc  
+    à votre magasin pour qu'ils puissent avoir une seconde vie en utilisation ski ou autre (décoration meuble, chaises...)  
+    et renonce à en retirer une quelconque somme. »
+    """)
+
+    st.markdown("### Photos (3 à 5 recommandées)")
+    photos = st.file_uploader(
+        "Ajoutez des photos",
+        type=["jpg", "jpeg", "png", "webp"],
+        accept_multiple_files=True,
+        help="Image 1 : vue entière des objets | Image 2 & 3 : vues plus proches | Autres détails bienvenus"
+    )
+    if photos:
+        cols = st.columns(min(len(photos), 5))
+        for i, photo in enumerate(photos[:5]):
+            with cols[i % 5]:
+                st.image(photo, caption=f"Photo {i+1}", use_container_width=True)
+
+    st.markdown("### Comment souhaitez-vous procéder ?")
+    choix = st.radio(
+        "Choisissez une option",
+        [
+            "1er choix : Veuillez prendre contact avec moi pour le retrait des objets",
+            "2ème choix : Je peux venir vous les apporter (RDV au magasin)"
+        ]
+    )
+
+    if "1er choix" in choix:
+        villes = [
+            "Genève", "Nyon", "Morges", "Lausanne", "Vevey", "Montreux", 
+            "Aigle", "Bex", "Saint-Maurice", "Monthey", "Autre (préciser)"
+        ]
+        ville = st.selectbox(
+            "Ville / zone pour le retrait (axe Genève → Monthey)",
+            villes
+        )
+        if ville == "Autre (préciser)":
+            ville = st.text_input("Précisez la localité")
+        st.caption("Déplacements en journée uniquement, 1 à 2 fois par mois, valable de juillet à fin mars.")
+        details_retrait = f"Retrait souhaité à/près de : {ville}. Merci de me contacter pour organiser."
+    else:
+        date_rdv = st.date_input("Date souhaitée pour le RDV", min_value=date.today())
+        heure_rdv = st.time_input("Heure souhaitée", value=datetime.strptime("14:00", "%H:%M").time())
+        details_retrait = f"Je peux venir apporter les skis le {date_rdv.strftime('%d/%m/%Y')} vers {heure_rdv.strftime('%H:%M')}."
+
+    nom = st.text_input("Votre nom / prénom")
+    tel = st.text_input("Votre téléphone (optionnel)")
+    message_libre = st.text_area("Message complémentaire", height=80)
+
+    if st.button("Préparer le message WhatsApp", type="primary"):
+        # Construction du message
+        msg = "Bonjour Low-Cost-Ski Leysin,\n\n"
+        if don or est.get("don") or (est.get("prix_souhaite", 1) == 0):
+            msg += ("Finalement j'aimerais faire un don de mes skis "
+                    "(et éventuellement autres équipements) à votre magasin pour qu'ils puissent "
+                    "avoir une seconde vie en utilisation ski ou autre (décoration, meubles, chaises...) "
+                    "et je renonce à en retirer une quelconque somme.\n\n")
+        else:
+            msg += f"Je souhaite proposer mes skis (prix indicatif souhaité : {est.get('prix_souhaite', 'à discuter')} CHF).\n\n"
+
+        if est:
+            msg += f"Caractéristiques :\n"
+            msg += f"- Marque : {est.get('marque','')}\n"
+            msg += f"- Modèle : {est.get('modele','')}\n"
+            msg += f"- Style : {est.get('style','')}\n"
+            msg += f"- Année achat : {est.get('annee','')}\n"
+            msg += f"- Carres : {est.get('carres','')}\n"
+            msg += f"- Semelle : {est.get('semelle','')}\n"
+            msg += f"- Dessus : {est.get('dessus','')}\n"
+            if est.get("fixation"):
+                msg += f"- Fixations : {est.get('fixation')}\n"
+            msg += "\n"
+
+        msg += f"{details_retrait}\n"
+        if nom:
+            msg += f"Nom : {nom}\n"
+        if tel:
+            msg += f"Tél : {tel}\n"
+        if message_libre:
+            msg += f"\n{message_libre}\n"
+        if photos:
+            msg += f"\n({len(photos)} photo(s) prêtes à envoyer après ouverture de WhatsApp)"
+
+        encoded = urllib.parse.quote(msg)
+        wa_url = f"https://wa.me/41775124391?text={encoded}"
+
+        st.success("Message prêt !")
+        st.markdown(f"**Aperçu :**\n```\n{msg}\n```")
+        st.markdown(f'<a href="{wa_url}" target="_blank"><button class="stButton">Ouvrir WhatsApp (+41 77 512 43 91)</button></a>', unsafe_allow_html=True)
+        st.caption("Vous pourrez ensuite envoyer les photos directement dans la conversation WhatsApp.")
+
+# ==================== ONGLET 3 : CONSEILLER IA (conservé, sans calculateur longueur) ====================
+with tab3:
+    st.markdown('<h3 class="section-title">Conseiller IA skis d’occasion Suisse</h3>', unsafe_allow_html=True)
+    
+    api_key = st.text_input("Clé API Groq (gratuite sur console.groq.com)", type="password")
+
+    if "messages" not in st.session_state:
+        st.session_state.messages = []
+
+    SYSTEM_PROMPT = """Tu es un expert en skis d'occasion en Suisse, spécialisé pour Low-Cost-Ski Leysin.
+Tu connais Ricardo.ch, Anibis.ch, Tutti.ch, Facebook Marketplace.
+Tu donnes des fourchettes de prix réalistes en CHF selon marque, année, état, modèle.
+Tu aides à évaluer carres, semelle, dessus, fixations.
+Tu encourages le don ou la remise à Low-Cost-Ski quand c'est pertinent (seconde vie).
+Réponds en français, clair et utile. Ne calcule pas de longueur de ski."""
+
+    for message in st.session_state.messages:
+        with st.chat_message(message["role"]):
+            st.markdown(message["content"])
+
+    if prompt := st.chat_input("Pose ta question sur les skis d'occasion…"):
+        if not api_key:
+            st.error("Entre ta clé API Groq pour utiliser le conseiller.")
+        else:
+            st.session_state.messages.append({"role": "user", "content": prompt})
+            with st.chat_message("user"):
+                st.markdown(prompt)
+            with st.chat_message("assistant"):
+                with st.spinner("Réflexion…"):
+                    try:
+                        client = Groq(api_key=api_key)
+                        response = client.chat.completions.create(
+                            model="llama-3.3-70b-versatile",
+                            messages=[
+                                {"role": "system", "content": SYSTEM_PROMPT},
+                                *[{"role": m["role"], "content": m["content"]} for m in st.session_state.messages]
+                            ],
+                            temperature=0.7,
+                            max_tokens=1024
+                        )
+                        reply = response.choices[0].message.content
+                        st.markdown(reply)
+                        st.session_state.messages.append({"role": "assistant", "content": reply})
+                    except Exception as e:
+                        st.error(f"Erreur : {str(e)}")
+
+st.markdown("---")
+st.caption("Low-Cost-Ski Leysin • 1854 Leysin • +41 77 512 43 91 • 9h–21h 7j/7 • Estimation indicative uniquement")
+"""

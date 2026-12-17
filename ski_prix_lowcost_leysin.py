@@ -11,7 +11,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# Couleurs style Low-Cost-Ski (bleu alpin, blanc, accents)
+# Style complet + onglets très visibles
 st.markdown("""
 <style>
     .stApp {
@@ -72,6 +72,40 @@ st.markdown("""
         padding-bottom: 0.4rem;
         margin-top: 1.5rem;
     }
+
+    /* Onglets très visibles */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 12px;
+        background-color: #e3f2fd;
+        padding: 10px;
+        border-radius: 12px;
+        justify-content: center;
+    }
+    .stTabs [data-baseweb="tab"] {
+        background-color: #ffffff;
+        border: 2px solid #90caf9;
+        border-radius: 10px !important;
+        padding: 12px 28px !important;
+        font-weight: 700 !important;
+        font-size: 1.05rem !important;
+        color: #01579b !important;
+        height: auto !important;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .stTabs [data-baseweb="tab"]:hover {
+        background-color: #bbdefb;
+        border-color: #42a5f5;
+        color: #0d47a1 !important;
+    }
+    .stTabs [aria-selected="true"] {
+        background-color: #0077b6 !important;
+        color: white !important;
+        border-color: #023e8a !important;
+        box-shadow: 0 4px 10px rgba(0,119,182,0.35);
+    }
+    .stTabs [data-baseweb="tab-highlight"] {
+        background-color: transparent;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -85,13 +119,13 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.markdown("""
-<div style="text-align:center; margin-bottom:1.8rem; color:#023e8a; font-size:1.05rem;">
+<div style="text-align:center; margin-bottom:1.5rem; color:#023e8a; font-size:1.05rem;">
 Estimation <strong>indicative</strong> basée sur l’âge, l’état (carres, semelle, dessus) et les prix constatés 
 sur les plateformes suisses (Ricardo, Anibis, Tutti). Prix en CHF.
 </div>
 """, unsafe_allow_html=True)
 
-# Navigation
+# Navigation avec onglets mis en évidence
 tab1, tab2, tab3 = st.tabs(["Calculateur de prix", "Donner / Remettre les skis", "Conseiller IA"])
 
 # ==================== ONGLET 1 : CALCULATEUR ====================
@@ -144,10 +178,8 @@ with tab1:
     )
 
     if st.button("Calculer le prix occasion estimé", type="primary"):
-        # Calcul de l'estimation
         age = 2026 - annee
         if prix_neuf <= 0:
-            # Estimation de base selon marque si pas de prix neuf
             base = 280
             if marque == "Stöckli":
                 base = 380
@@ -160,7 +192,6 @@ with tab1:
         else:
             base = prix_neuf
 
-        # Dépréciation par âge
         if age <= 1:
             coef_age = 0.62
         elif age == 2:
@@ -176,7 +207,6 @@ with tab1:
 
         prix_estime = base * coef_age
 
-        # Multiplicateurs état
         coef_carres = {"100% (parfaites)": 1.0, "80%": 0.92, "50%": 0.78, "Non aiguisées": 0.62, "Rouillées": 0.45}
         coef_semelle = {"Refaite": 1.0, "Bonne": 0.95, "À refaire": 0.78}
         coef_dessus = {"Comme neuf": 1.0, "Bon": 0.96, "Légèrement abîmé": 0.85, "Abîmé": 0.70}
@@ -185,7 +215,6 @@ with tab1:
         prix_estime *= coef_semelle.get(semelle, 0.9)
         prix_estime *= coef_dessus.get(dessus, 0.9)
 
-        # Ajustement style
         if style in ["Slalom", "GS / Géant"]:
             prix_estime *= 1.05
         elif style in ["Freeride / Hors-piste", "Freestyle / Park"]:
@@ -217,7 +246,6 @@ with tab1:
                 else:
                     st.success(f"Votre prix souhaité ({prix_souhaite} CHF) est dans la fourchette réaliste.")
 
-        # Liens recherche marché
         query = f"{marque} {modele}".strip()
         query_enc = urllib.parse.quote(query)
         st.markdown("#### Recherches marché Suisse")
@@ -251,11 +279,11 @@ with tab2:
     st.markdown("""
     **Texte type pour le don :**  
     « Finalement j'aimerais faire un don de mes skis/snowboards/boots/chaussures de skis/raquettes/casques/bâtons/lunettes…etc  
-    pour qu'ils puissent avoir une seconde vie en utilisation ski ou autre (décoration meuble, chaises...)  
+    à votre magasin pour qu'ils puissent avoir une seconde vie en utilisation ski ou autre (décoration meuble, chaises...)  
     et renonce à en retirer une quelconque somme. »
     """)
 
-    st.markdown("### Photos (1 à 3 recommandées)")
+    st.markdown("### Photos (3 à 5 recommandées)")
     photos = st.file_uploader(
         "Ajoutez des photos",
         type=["jpg", "jpeg", "png", "webp"],
@@ -273,7 +301,7 @@ with tab2:
         "Choisissez une option",
         [
             "1er choix : Veuillez prendre contact avec moi pour le retrait des objets",
-            "2ème choix : Je peux venir vous les apporter (RDV à Leysin)"
+            "2ème choix : Je peux venir vous les apporter (RDV au magasin)"
         ]
     )
 
@@ -300,7 +328,6 @@ with tab2:
     message_libre = st.text_area("Message complémentaire", height=80)
 
     if st.button("Préparer le message WhatsApp", type="primary"):
-        # Construction du message
         msg = "Bonjour Low-Cost-Ski Leysin,\n\n"
         if don or est.get("don") or (est.get("prix_souhaite", 1) == 0):
             msg += ("Finalement j'aimerais faire un don de mes skis "
@@ -341,7 +368,7 @@ with tab2:
         st.markdown(f'<a href="{wa_url}" target="_blank"><button class="stButton">Ouvrir WhatsApp (+41 77 512 43 91)</button></a>', unsafe_allow_html=True)
         st.caption("Vous pourrez ensuite envoyer les photos directement dans la conversation WhatsApp.")
 
-# ==================== ONGLET 3 : CONSEILLER IA (conservé, sans calculateur longueur) ====================
+# ==================== ONGLET 3 : CONSEILLER IA ====================
 with tab3:
     st.markdown('<h3 class="section-title">Conseiller IA skis d’occasion Suisse</h3>', unsafe_allow_html=True)
     

@@ -5,7 +5,7 @@ from datetime import datetime, date
 
 # Configuration de la page
 st.set_page_config(
-    page_title="PRIX DE MES SKIS – Low-Cost-Ski Leysin",
+    page_title="Estimation de valeur | Skis d'occasion – Low-Cost-Ski Leysin",
     page_icon="⛷️",
     layout="wide",
     initial_sidebar_state="collapsed"
@@ -75,21 +75,29 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# Header
+# Header professionnel
 st.markdown("""
 <div class="main-header">
-    <h1>⛷️ PRIX DE MES SKIS sur internet (indicatif)</h1>
-    <p>Prix et valeur marché selon l'état résiduel – Low-Cost-Ski Leysin</p>
+    <h1>Estimation de valeur – Skis d’occasion</h1>
+    <p>Calculez une fourchette de prix marché selon l’état de vos skis<br>
+    ou proposez-les en don pour une seconde vie • Low-Cost-Ski Leysin</p>
+</div>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+<div style="text-align:center; margin-bottom:1.8rem; color:#023e8a; font-size:1.05rem;">
+Estimation <strong>indicative</strong> basée sur l’âge, l’état (carres, semelle, dessus) et les prix constatés 
+sur les plateformes suisses (Ricardo, Anibis, Tutti). Prix en CHF.
 </div>
 """, unsafe_allow_html=True)
 
 # Navigation
-tab1, tab2, tab3 = st.tabs(["📊 Calculateur de prix", "♻️ Donner / Remettre les skis", "💬 Conseiller IA"])
+tab1, tab2, tab3 = st.tabs(["Calculateur de prix", "Donner / Remettre les skis", "Conseiller IA"])
 
 # ==================== ONGLET 1 : CALCULATEUR ====================
 with tab1:
     st.markdown('<h3 class="section-title">Évaluez la valeur marché de vos skis</h3>', unsafe_allow_html=True)
-    st.caption("Estimation indicative basée sur l'âge, l'état et les prix du marché suisse (Ricardo, Anibis, Tutti). Prix en CHF.")
+    st.caption("Renseignez les caractéristiques et l’état de vos skis pour obtenir une estimation réaliste.")
 
     col1, col2 = st.columns(2)
 

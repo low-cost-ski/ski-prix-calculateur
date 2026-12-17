@@ -251,11 +251,11 @@ with tab2:
     st.markdown("""
     **Texte type pour le don :**  
     « Finalement j'aimerais faire un don de mes skis/snowboards/boots/chaussures de skis/raquettes/casques/bâtons/lunettes…etc  
-    à votre magasin pour qu'ils puissent avoir une seconde vie en utilisation ski ou autre (décoration meuble, chaises...)  
+    pour qu'ils puissent avoir une seconde vie en utilisation ski ou autre (décoration meuble, chaises...)  
     et renonce à en retirer une quelconque somme. »
     """)
 
-    st.markdown("### Photos (3 à 5 recommandées)")
+    st.markdown("### Photos (1 à 3 recommandées)")
     photos = st.file_uploader(
         "Ajoutez des photos",
         type=["jpg", "jpeg", "png", "webp"],
@@ -273,7 +273,7 @@ with tab2:
         "Choisissez une option",
         [
             "1er choix : Veuillez prendre contact avec moi pour le retrait des objets",
-            "2ème choix : Je peux venir vous les apporter (RDV au magasin)"
+            "2ème choix : Je peux venir vous les apporter (RDV à Leysin)"
         ]
     )
 

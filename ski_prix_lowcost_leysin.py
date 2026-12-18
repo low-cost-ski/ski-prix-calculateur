@@ -288,7 +288,7 @@ with tab1:
         <strong>Vous pouvez aussi nous les confier, quel que soit leur état.</strong><br>
         Nous leur offrons une nouvelle utilité : soit pour continuer à skier, soit dans des projets collaboratifs de décoration (meubles, chaises, objets).
 
-        Aucune obligation, simplement lenvie de prolonger la vie de votre matériel.. 
+        Aucune obligation, simplement l'envie de prolonger la vie de votre matériel.. 
         Passez à l'onglet suivant pour faire un don sans contrepartie.
         </div>
         """, unsafe_allow_html=True)
@@ -306,8 +306,8 @@ with tab2:
 
     st.markdown("""
     **Texte type pour le don :**  
-    « Finalement j'aimerais faire un don de mes skis/snowboards/boots/chaussures de skis/raquettes/casques/bâtons/lunettes…etc  
-    à votre magasin pour qu'ils puissent avoir une seconde vie en utilisation ski ou autre (décoration meuble, chaises...)  
+    « Finalement j'aimerais faire un don de mon matériel de skis (ski, snowboard/boot/chaussure de skis/raquette/casque/bâton/lunette…etc  
+    pour donner une seconde vie en utilisation ski ou autre (décoration meuble, chaises...)  
     et renonce à en retirer une quelconque somme. »
     """)
 

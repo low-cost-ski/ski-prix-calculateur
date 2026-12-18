@@ -278,7 +278,7 @@ with tab1:
         st.markdown("#### Recherches marché Suisse")
         st.markdown(f"""
         - [Ricardo.ch – skis {marque}](https://www.ricardo.ch/fr/s/{urllib.parse.quote(marque + ' ' + modele)}/)
-        - [Anibis.ch – recherche skis (https://www.anibis.ch/fr/q/{marque} {modele} ski)]
+        - [Anibis.ch – Sports d'hiver (cherche "{marque}")](https://www.anibis.ch/fr/q/sports-dhiver)
         - [Tutti.ch](https://www.tutti.ch/fr/q/{query_enc}/ak-ski)
         """)
         st.markdown("</div>", unsafe_allow_html=True)

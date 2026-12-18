@@ -273,12 +273,12 @@ with tab1:
                 else:
                     st.success(f"Votre prix souhaité ({prix_souhaite} CHF) est dans la fourchette réaliste.")
 
-        query = f"{marque} {modele}".strip()
+        query = f"{marque} {modele} ski".strip()
         query_enc = urllib.parse.quote(query)
         st.markdown("#### Recherches marché Suisse")
         st.markdown(f"""
-        - [Ricardo.ch – skis {marque}](https://www.ricardo.ch/fr/s/{query_enc}/)
-        - [Anibis.ch – recherche](https://www.anibis.ch/fr/q/{query_enc})
+        - [Ricardo.ch – skis {marque}](https://www.ricardo.ch/fr/s/{urllib.parse.quote(marque + ' ' + modele)}/)
+        - [Anibis.ch – recherche skis {marque}](https://www.anibis.ch/fr/q/{query_enc})
         - [Tutti.ch](https://www.tutti.ch/fr/q/{query_enc}/ak-ski)
         """)
         st.markdown("</div>", unsafe_allow_html=True)

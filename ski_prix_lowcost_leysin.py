@@ -286,10 +286,12 @@ with tab1:
 
         st.markdown("""
         <div class="donation-box">
-        <strong>Envie de vous en débarrasser simplement ?</strong><br>
-        Plutôt que de chercher un acheteur, vous pouvez donner une seconde vie à vos skis chez Low-Cost-Ski Leysin 
-        (utilisation ski ou autre : décoration, meubles, chaises…). 
-        Passez à l'onglet suivant pour faire un don sans contrepartie.
+        <strong>Vous préférez leur donner une seconde vie ?</strong><br>
+        Vous pouvez aussi nous les confier, quel que soit leur état.
+        Nous leur offrons une nouvelle utilité : soit pour continuer à skier, soit dans des projets collaboratifs de décoration (meubles, chaises, objets).
+
+        Aucune obligation, simplement l'envie de prolonger la vie de votre matériel. 
+        Passez à l'onglet suivant pour faire un don sans contrepartie. Merci
         </div>
         """, unsafe_allow_html=True)
 

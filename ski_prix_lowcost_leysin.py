@@ -285,7 +285,7 @@ with tab1:
         st.markdown(f"""
         - [Ricardo.ch – skis {marque}](https://www.ricardo.ch/fr/s/{urllib.parse.quote(marque + ' ' + modele)}/)
         - [Anibis.ch – recherche "{marque} ski"](https://www.google.com/search?q=site%3Aanibis.ch+{query_enc})
-        - [Tutti.ch](https://www.tutti.ch/fr/q/{query_enc}/ak-ski)
+        - [Tutti.ch - recherche "{marque} ski"](https://www.google.com/search?q=site%3ATutti.ch+{query_enc})
         """)
         st.markdown(f"**Recherche IA** (ChatGPT, etc.) : *« Quel est le prix d’occasion actuel en Suisse pour des skis {marque} {modele} {annee} en état {carres.lower()} ? »*")
 

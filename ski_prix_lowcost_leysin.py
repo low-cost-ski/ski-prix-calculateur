@@ -169,6 +169,12 @@ with tab1:
              "Blizzard", "K2", "Nordica", "Dynastar", "Elan", "Movement", "Autre"]
         )
         modele = st.text_input("Modèle (ex: Laser SC, Supershape, Hero…)")
+        taille = st.selectbox(
+            "Taille des skis (cm)",
+            ["90-100 cm (petit enfant)", "110-120 cm (enfant)", "130-140 cm (junior)", 
+             "150-160 cm (ado / petit adulte)", "165-170 cm (adulte)", "175-180 cm (adulte)", 
+             "185 cm et + (grand adulte)", "Autre / inconnu"]
+        )
         style = st.selectbox(
             "Style de skis",
             ["Piste / Carving", "All-mountain", "Slalom", "GS / Géant", 
@@ -252,7 +258,7 @@ with tab1:
         prix_haut = int(prix_estime * 1.15)
 
         st.session_state["estimation"] = {
-            "marque": marque, "modele": modele, "style": style, "rayon": rayon,
+            "marque": marque, "modele": modele, "taille": taille, "style": style, "rayon": rayon,
             "annee": annee, "prix_neuf": prix_neuf, "carres": carres, "semelle": semelle,
             "dessus": dessus, "fixation": marque_fixation, "prix_bas": prix_bas,
             "prix_haut": prix_haut, "prix_souhaite": prix_souhaite, "don": don
@@ -375,6 +381,7 @@ with tab2:
             msg += f"Caractéristiques :\n"
             msg += f"- Marque : {est.get('marque','')}\n"
             msg += f"- Modèle : {est.get('modele','')}\n"
+            msg += f"- Taille : {est.get('taille','')}\n"
             msg += f"- Style : {est.get('style','')}\n"
             msg += f"- Année achat : {est.get('annee','')}\n"
             msg += f"- Carres : {est.get('carres','')}\n"

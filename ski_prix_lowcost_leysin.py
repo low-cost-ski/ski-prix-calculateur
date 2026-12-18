@@ -261,7 +261,7 @@ with tab1:
         st.markdown('<div class="price-box">', unsafe_allow_html=True)
         if don or prix_souhaite == 0:
             st.success("**Option don sélectionnée** – valeur indiquée à 0 CHF pour vous.")
-            st.markdown("Les caractéristiques sont conservées. Passez à l'onglet **Donner / Remettre les skis** pour finaliser via WhatsApp.")
+            st.markdown("Les caractéristiques sont conservées. Passez à l'onglet **DON / RECYCLAGE** pour finaliser via WhatsApp.")
         else:
             st.markdown(f"### Prix occasion estimé : **{prix_bas} – {prix_haut} CHF**")
             st.caption("Fourchette indicative selon état et marché suisse actuel.")
@@ -288,7 +288,7 @@ with tab1:
         <strong>Vous pouvez aussi nous les confier, quel que soit leur état.</strong><br>
         Nous leur offrons une nouvelle utilité : soit pour continuer à skier, soit dans des projets collaboratifs de décoration (meubles, chaises, objets).
 
-        Aucune obligation, simplement l'envie de prolonger la vie de votre matériel.. 
+        Aucune obligation, simplement l'envie de prolonger la vie de votre matériel. 
         Passez à l'onglet suivant pour faire un don sans contrepartie.
         </div>
         """, unsafe_allow_html=True)
@@ -304,16 +304,10 @@ with tab2:
     else:
         st.caption("Vous pouvez remplir les infos ici ou d'abord passer par le calculateur.")
 
-    st.markdown("""
-<div style="background:#e8f5e9; border-left:5px solid #2e7d32; padding:1.2rem; border-radius:8px; margin:1rem 0;">
-  <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-size:1rem;">
-    <input type="checkbox" id="accept_don" style="margin-top:4px; width:18px; height:18px;">
-    <span>
-      Finalement j'aimerais faire un don de mon matériel de skis (ski, snowboard, boot, chaussure de ski, raquette, casque, bâton, lunette… etc.) 
-      pour donner une seconde vie en utilisation ski ou autre (décoration, meuble, chaises...) et je renonce à en retirer une quelconque somme.
-    </span>
-  </label>
-</div>
+    accept_don = st.checkbox(
+        "Finalement j'aimerais faire un don de mon matériel de skis (ski, snowboard, boot, chaussure de ski, raquette, casque, bâton, lunette… etc.) pour donner une seconde vie en utilisation ski ou autre (décoration, meuble, chaises...) et je renonce à en retirer une quelconque somme.",
+        value=False
+    )
 
     st.markdown("### Photos (3 à 5 recommandées)")
     photos = st.file_uploader(
@@ -361,7 +355,7 @@ with tab2:
 
     if st.button("Préparer le message WhatsApp", type="primary"):
         msg = "Bonjour Low-Cost-Ski Leysin,\n\n"
-        if don or est.get("don") or (est.get("prix_souhaite", 1) == 0):
+        if accept_don or don or est.get("don") or (est.get("prix_souhaite", 1) == 0):
             msg += ("Finalement j'aimerais prolonger la durée de vie et faire un don de mon matériel de ski "
                     "à Leysin pour qu'ils puissent "
                     "avoir une seconde vie en utilisation ski ou autre (décoration, meubles, chaises...) "
@@ -414,7 +408,7 @@ with tab3:
         {
             "keywords": ["don", "donner", "offrir", "seconde vie", "gratuit", "débarrasser", "recycler"],
             "question": "Puis-je donner mes skis ?",
-            "answer": "Oui. Allez dans l’onglet **Donner / Remettre les skis**. Vous pouvez les confier même s’ils ne sont plus en parfait état. Ils seront réutilisés pour le ski ou dans des projets de décoration (meubles, chaises…)."
+            "answer": "Oui. Allez dans l’onglet **DON / RECYCLAGE**. Vous pouvez les confier même s’ils ne sont plus en parfait état. Ils seront réutilisés pour le ski ou dans des projets de décoration (meubles, chaises…)."
         },
         {
             "keywords": ["état", "carres", "semelle", "dessus", "abîmé", "rouillé", "usé"],
@@ -434,7 +428,7 @@ with tab3:
         {
             "keywords": ["apporter", "rdv", "rendez-vous", "magasin", "leysin"],
             "question": "Puis-je apporter les skis à Leysin ?",
-            "answer": "Oui. Dans l’onglet Don, choisissez « Je peux venir vous les apporter » et indiquez une date et une heure. Nous confirmerons le rendez-vous."
+            "answer": "Oui. Dans l’onglet DON / RECYCLAGE, choisissez « Je peux venir vous les apporter » et indiquez une date et une heure. Nous confirmerons le rendez-vous."
         },
         {
             "keywords": ["photo", "photos", "image", "envoyer"],

@@ -309,19 +309,6 @@ with tab2:
         value=False
     )
 
-    st.markdown("### Photos (3 à 5 recommandées)")
-    photos = st.file_uploader(
-        "Ajoutez des photos",
-        type=["jpg", "jpeg", "png", "webp"],
-        accept_multiple_files=True,
-        help="Image 1 : vue entière des objets | Image 2 & 3 : vues plus proches | Autres détails bienvenus"
-    )
-    if photos:
-        cols = st.columns(min(len(photos), 5))
-        for i, photo in enumerate(photos[:5]):
-            with cols[i % 5]:
-                st.image(photo, caption=f"Photo {i+1}", use_container_width=True)
-
     st.markdown("### Comment souhaitez-vous procéder ?")
     choix = st.radio(
         "Choisissez une option",
@@ -383,8 +370,6 @@ with tab2:
             msg += f"Tél : {tel}\n"
         if message_libre:
             msg += f"\n{message_libre}\n"
-        if photos:
-            msg += f"\n({len(photos)} photo(s) prêtes à envoyer après ouverture de WhatsApp)"
 
         encoded = urllib.parse.quote(msg)
         wa_url = f"https://wa.me/41775124391?text={encoded}"
@@ -392,7 +377,7 @@ with tab2:
         st.success("Message prêt !")
         st.markdown(f"**Aperçu :**\n```\n{msg}\n```")
         st.markdown(f'<a href="{wa_url}" target="_blank"><button class="stButton">Ouvrir WhatsApp (+41 77 512 43 91)</button></a>', unsafe_allow_html=True)
-        st.caption("Vous pourrez ensuite envoyer les photos directement dans la conversation WhatsApp.")
+        st.caption("Vous pourrez envoyer des photos directement dans la conversation WhatsApp si besoin.")
 
 # ==================== ONGLET 3 : FAQ INTELLIGENTE ====================
 with tab3:
@@ -433,7 +418,7 @@ with tab3:
         {
             "keywords": ["photo", "photos", "image", "envoyer"],
             "question": "Faut-il envoyer des photos ?",
-            "answer": "Oui, 3 à 5 photos sont recommandées (vue entière + vues plus proches). Vous pouvez les ajouter dans l’onglet Don, puis les envoyer via WhatsApp après avoir généré le message."
+            "answer": "Vous pouvez envoyer des photos directement via WhatsApp après avoir généré le message de contact. Ce n’est pas obligatoire dans le formulaire."
         },
         {
             "keywords": ["whatsapp", "contact", "téléphone", "appeler"],

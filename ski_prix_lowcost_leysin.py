@@ -285,9 +285,10 @@ with tab1:
 
         st.markdown("""
         <div class="donation-box">
-        <strong>Envie de vous en débarrasser simplement ?</strong><br>
-        Plutôt que de chercher un acheteur, vous pouvez donner une seconde vie à vos skis chez Low-Cost-Ski Leysin 
-        (utilisation ski ou autre : décoration, meubles, chaises…). 
+        <strong>Vous pouvez aussi nous les confier, quel que soit leur état.</strong><br>
+        Nous leur offrons une nouvelle utilité : soit pour continuer à skier, soit dans des projets collaboratifs de décoration (meubles, chaises, objets).
+
+        Aucune obligation, simplement lenvie de prolonger la vie de votre matériel.. 
         Passez à l'onglet suivant pour faire un don sans contrepartie.
         </div>
         """, unsafe_allow_html=True)
@@ -328,7 +329,7 @@ with tab2:
         "Choisissez une option",
         [
             "1er choix : Veuillez prendre contact avec moi pour le retrait des objets",
-            "2ème choix : Je peux venir vous les apporter (RDV au magasin)"
+            "2ème choix : Je peux venir vous les apporter (RDV à Leysin)"
         ]
     )
 
@@ -357,8 +358,8 @@ with tab2:
     if st.button("Préparer le message WhatsApp", type="primary"):
         msg = "Bonjour Low-Cost-Ski Leysin,\n\n"
         if don or est.get("don") or (est.get("prix_souhaite", 1) == 0):
-            msg += ("Finalement j'aimerais faire un don de mes skis "
-                    "(et éventuellement autres équipements) à votre magasin pour qu'ils puissent "
+            msg += ("Finalement j'aimerais prolonger la durée de vie et faire un don de mon matériel de ski "
+                    "à Leysin pour qu'ils puissent "
                     "avoir une seconde vie en utilisation ski ou autre (décoration, meubles, chaises...) "
                     "et je renonce à en retirer une quelconque somme.\n\n")
         else:

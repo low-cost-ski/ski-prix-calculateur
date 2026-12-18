@@ -305,10 +305,15 @@ with tab2:
         st.caption("Vous pouvez remplir les infos ici ou d'abord passer par le calculateur.")
 
     st.markdown("""
-    **Texte type pour le don :**  
-    « Finalement j'aimerais faire un don de mon matériel de skis (ski, snowboard/boot/chaussure de skis/raquette/casque/bâton/lunette…etc  
-    pour donner une seconde vie en utilisation ski ou autre (décoration meuble, chaises...) et renonce à en retirer une quelconque somme. »
-    """)
+<div style="background:#e8f5e9; border-left:5px solid #2e7d32; padding:1.2rem; border-radius:8px; margin:1rem 0;">
+  <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-size:1rem;">
+    <input type="checkbox" id="accept_don" style="margin-top:4px; width:18px; height:18px;">
+    <span>
+      Finalement j'aimerais faire un don de mon matériel de skis (ski, snowboard, boot, chaussure de ski, raquette, casque, bâton, lunette… etc.) 
+      pour donner une seconde vie en utilisation ski ou autre (décoration, meuble, chaises...) et je renonce à en retirer une quelconque somme.
+    </span>
+  </label>
+</div>
 
     st.markdown("### Photos (3 à 5 recommandées)")
     photos = st.file_uploader(

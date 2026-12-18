@@ -308,8 +308,7 @@ with tab2:
 
     st.markdown("""
     **Texte type pour le don :**  
-    « Finalement j'aimerais faire un don de mes skis/snowboards/boots/chaussures de skis/raquettes/casques/bâtons/lunettes…etc  
-    à votre magasin pour qu'ils puissent avoir une seconde vie en utilisation ski ou autre (décoration meuble, chaises...)  
+    « Finalement je préfère faire un don de mon matériel de ski pour que celui-ci puisse avoir une seconde vie en utilisation ski ou en projet collaboratif de décoration meuble, chaises...  
     et renonce à en retirer une quelconque somme. »
     """)
 

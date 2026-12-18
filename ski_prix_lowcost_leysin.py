@@ -1,5 +1,4 @@
 import streamlit as st
-from groq import Groq
 import urllib.parse
 from datetime import datetime, date
 
@@ -286,12 +285,10 @@ with tab1:
 
         st.markdown("""
         <div class="donation-box">
-        <strong>Vous préférez leur donner une seconde vie ?</strong><br>
-        Vous pouvez aussi nous les confier, quel que soit leur état.
-        Nous leur offrons une nouvelle utilité : soit pour continuer à skier, soit dans des projets collaboratifs de décoration (meubles, chaises, objets).
-
-        Aucune obligation, simplement l'envie de prolonger la vie de votre matériel. 
-        Passez à l'onglet suivant pour faire un don sans contrepartie. Merci
+        <strong>Envie de vous en débarrasser simplement ?</strong><br>
+        Plutôt que de chercher un acheteur, vous pouvez donner une seconde vie à vos skis chez Low-Cost-Ski Leysin 
+        (utilisation ski ou autre : décoration, meubles, chaises…). 
+        Passez à l'onglet suivant pour faire un don sans contrepartie.
         </div>
         """, unsafe_allow_html=True)
 
@@ -308,7 +305,8 @@ with tab2:
 
     st.markdown("""
     **Texte type pour le don :**  
-    « Finalement je préfère faire un don de mon matériel de ski pour que celui-ci puisse avoir une seconde vie en utilisation ski ou en projet collaboratif de décoration meuble, chaises...  
+    « Finalement j'aimerais faire un don de mes skis/snowboards/boots/chaussures de skis/raquettes/casques/bâtons/lunettes…etc  
+    à votre magasin pour qu'ils puissent avoir une seconde vie en utilisation ski ou autre (décoration meuble, chaises...)  
     et renonce à en retirer une quelconque somme. »
     """)
 
@@ -330,7 +328,7 @@ with tab2:
         "Choisissez une option",
         [
             "1er choix : Veuillez prendre contact avec moi pour le retrait des objets",
-            "2ème choix : Je peux venir vous les apporter (RDV à Leysin)"
+            "2ème choix : Je peux venir vous les apporter (RDV au magasin)"
         ]
     )
 
@@ -397,51 +395,92 @@ with tab2:
         st.markdown(f'<a href="{wa_url}" target="_blank"><button class="stButton">Ouvrir WhatsApp (+41 77 512 43 91)</button></a>', unsafe_allow_html=True)
         st.caption("Vous pourrez ensuite envoyer les photos directement dans la conversation WhatsApp.")
 
-# ==================== ONGLET 3 : CONSEILLER IA ====================
+# ==================== ONGLET 3 : FAQ INTELLIGENTE ====================
 with tab3:
-    st.markdown('<h3 class="section-title">Conseiller IA skis d’occasion Suisse</h3>', unsafe_allow_html=True)
-    
-    api_key = st.text_input("Clé API Groq (gratuite sur console.groq.com)", type="password")
+    st.markdown('<h3 class="section-title">Questions fréquentes – Skis d’occasion</h3>', unsafe_allow_html=True)
+    st.caption("Posez votre question. Les réponses sont basées sur les situations les plus courantes.")
 
-    if "messages" not in st.session_state:
-        st.session_state.messages = []
+    FAQ = [
+        {
+            "keywords": ["prix", "valeur", "combien", "estimation", "coût", "vendre", "revente"],
+            "question": "Comment estimer la valeur de mes skis ?",
+            "answer": "Utilisez le **Calculateur de prix** (1er onglet). Il prend en compte l’année d’achat, l’état des carres, de la semelle et du dessus pour donner une fourchette indicative en CHF, basée sur le marché suisse."
+        },
+        {
+            "keywords": ["don", "donner", "offrir", "seconde vie", "gratuit", "débarrasser", "recycler"],
+            "question": "Puis-je donner mes skis ?",
+            "answer": "Oui. Allez dans l’onglet **Donner / Remettre les skis**. Vous pouvez les confier même s’ils ne sont plus en parfait état. Ils seront réutilisés pour le ski ou dans des projets de décoration (meubles, chaises…)."
+        },
+        {
+            "keywords": ["état", "carres", "semelle", "dessus", "abîmé", "rouillé", "usé"],
+            "question": "Quel état est acceptable ?",
+            "answer": "Tous les états sont acceptés pour un don. Pour une estimation de prix, le calculateur réduit la valeur selon l’usure des carres, de la semelle et du dessus. Même des skis abîmés peuvent encore servir."
+        },
+        {
+            "keywords": ["fixation", "fixations", "binding", "marker", "look", "tyrolia"],
+            "question": "Que faire des fixations ?",
+            "answer": "Indiquez la marque des fixations dans le calculateur. Elles restent généralement sur les skis. Leur état influence peu le prix final, mais elles sont prises en compte dans l’évaluation globale."
+        },
+        {
+            "keywords": ["retrait", "venir chercher", "déplacement", "ville", "genève", "lausanne", "monthey"],
+            "question": "Pouvez-vous venir chercher les skis ?",
+            "answer": "Oui, sur l’axe Genève – Monthey, en journée, 1 à 2 fois par mois (juillet à fin mars). Sélectionnez votre ville dans l’onglet Don et nous vous contacterons pour organiser."
+        },
+        {
+            "keywords": ["apporter", "rdv", "rendez-vous", "magasin", "leysin"],
+            "question": "Puis-je apporter les skis au magasin ?",
+            "answer": "Oui. Dans l’onglet Don, choisissez « Je peux venir vous les apporter » et indiquez une date et une heure. Nous confirmerons le rendez-vous."
+        },
+        {
+            "keywords": ["photo", "photos", "image", "envoyer"],
+            "question": "Faut-il envoyer des photos ?",
+            "answer": "Oui, 3 à 5 photos sont recommandées (vue entière + vues plus proches). Vous pouvez les ajouter dans l’onglet Don, puis les envoyer via WhatsApp après avoir généré le message."
+        },
+        {
+            "keywords": ["whatsapp", "contact", "téléphone", "appeler"],
+            "question": "Comment vous contacter ?",
+            "answer": "WhatsApp ou téléphone : **+41 77 512 43 91**. Vous pouvez aussi générer un message pré-rempli directement depuis l’onglet Don."
+        },
+        {
+            "keywords": ["année", "ancien", "vieux", "2010", "2015"],
+            "question": "Les skis anciens ont-ils encore de la valeur ?",
+            "answer": "Oui, une valeur résiduelle existe selon l’état. Le calculateur tient compte de l’année d’achat. Même des skis de 2010-2015 peuvent intéresser pour une seconde vie."
+        },
+        {
+            "keywords": ["enfant", "junior", "petit"],
+            "question": "Acceptez-vous les skis enfants ?",
+            "answer": "Oui. Indiquez « Enfant » dans le style de skis du calculateur. Les skis enfants sont souvent recherchés et peuvent être donnés ou estimés de la même manière."
+        }
+    ]
 
-    SYSTEM_PROMPT = """Tu es un expert en skis d'occasion en Suisse, spécialisé pour Low-Cost-Ski Leysin.
-Tu connais Ricardo.ch, Anibis.ch, Tutti.ch, Facebook Marketplace.
-Tu donnes des fourchettes de prix réalistes en CHF selon marque, année, état, modèle.
-Tu aides à évaluer carres, semelle, dessus, fixations.
-Tu encourages le don ou la remise à Low-Cost-Ski quand c'est pertinent (seconde vie).
-Réponds en français, clair et utile. Ne calcule pas de longueur de ski."""
+    def find_best_answer(user_question: str):
+        q = user_question.lower()
+        best = None
+        best_score = 0
+        for item in FAQ:
+            score = sum(1 for kw in item["keywords"] if kw in q)
+            if score > best_score:
+                best_score = score
+                best = item
+        return best if best_score > 0 else None
 
-    for message in st.session_state.messages:
-        with st.chat_message(message["role"]):
-            st.markdown(message["content"])
+    user_q = st.text_input("Votre question", placeholder="Ex : puis-je donner des skis abîmés ?")
 
-    if prompt := st.chat_input("Pose ta question sur les skis d'occasion…"):
-        if not api_key:
-            st.error("Entre ta clé API Groq pour utiliser le conseiller.")
+    if user_q:
+        result = find_best_answer(user_q)
+        if result:
+            st.success(f"**{result['question']}**")
+            st.markdown(result["answer"])
         else:
-            st.session_state.messages.append({"role": "user", "content": prompt})
-            with st.chat_message("user"):
-                st.markdown(prompt)
-            with st.chat_message("assistant"):
-                with st.spinner("Réflexion…"):
-                    try:
-                        client = Groq(api_key=api_key)
-                        response = client.chat.completions.create(
-                            model="llama-3.3-70b-versatile",
-                            messages=[
-                                {"role": "system", "content": SYSTEM_PROMPT},
-                                *[{"role": m["role"], "content": m["content"]} for m in st.session_state.messages]
-                            ],
-                            temperature=0.7,
-                            max_tokens=1024
-                        )
-                        reply = response.choices[0].message.content
-                        st.markdown(reply)
-                        st.session_state.messages.append({"role": "assistant", "content": reply})
-                    except Exception as e:
-                        st.error(f"Erreur : {str(e)}")
+            st.info("Je n’ai pas trouvé de réponse exacte. Voici les questions les plus fréquentes :")
+            for item in FAQ:
+                st.markdown(f"- **{item['question']}**")
+
+    st.markdown("---")
+    st.markdown("**Questions fréquentes :**")
+    for item in FAQ:
+        with st.expander(item["question"]):
+            st.markdown(item["answer"])
 
 st.markdown("---")
 st.caption("Low-Cost-Ski Leysin • 1854 Leysin • +41 77 512 43 91 • 9h–21h 7j/7 • Estimation indicative uniquement")

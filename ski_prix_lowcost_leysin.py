@@ -307,8 +307,7 @@ with tab2:
     st.markdown("""
     **Texte type pour le don :**  
     « Finalement j'aimerais faire un don de mon matériel de skis (ski, snowboard/boot/chaussure de skis/raquette/casque/bâton/lunette…etc  
-    pour donner une seconde vie en utilisation ski ou autre (décoration meuble, chaises...)  
-    et renonce à en retirer une quelconque somme. »
+    pour donner une seconde vie en utilisation ski ou autre (décoration meuble, chaises...) et renonce à en retirer une quelconque somme. »
     """)
 
     st.markdown("### Photos (3 à 5 recommandées)")
@@ -429,7 +428,7 @@ with tab3:
         },
         {
             "keywords": ["apporter", "rdv", "rendez-vous", "magasin", "leysin"],
-            "question": "Puis-je apporter les skis au magasin ?",
+            "question": "Puis-je apporter les skis à Leysin ?",
             "answer": "Oui. Dans l’onglet Don, choisissez « Je peux venir vous les apporter » et indiquez une date et une heure. Nous confirmerons le rendez-vous."
         },
         {

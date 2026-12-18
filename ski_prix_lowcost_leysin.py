@@ -330,7 +330,7 @@ with tab2:
         "Choisissez une option",
         [
             "1er choix : Veuillez prendre contact avec moi pour le retrait des objets",
-            "2ème choix : Je peux venir vous les apporter (RDV au magasin)"
+            "2ème choix : Je peux venir vous les apporter (RDV à Leysin)"
         ]
     )
 

@@ -153,7 +153,7 @@ sur les plateformes suisses (Ricardo, Anibis, Tutti). Prix en CHF.
 """, unsafe_allow_html=True)
 
 # Navigation avec onglets mis en évidence
-tab1, tab2, tab3 = st.tabs(["Calculateur de prix", "Donner / Remettre les skis", "Conseiller IA"])
+tab1, tab2, tab3 = st.tabs(["Calculateur de prix", "DON / RECYCLAGE", "FAQ INTELLIGENTE"])
 
 # ==================== ONGLET 1 : CALCULATEUR ====================
 with tab1:

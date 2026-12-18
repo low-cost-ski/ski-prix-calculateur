@@ -278,9 +278,30 @@ with tab1:
         st.markdown("#### Recherches marché Suisse")
         st.markdown(f"""
         - [Ricardo.ch – skis {marque}](https://www.ricardo.ch/fr/s/{urllib.parse.quote(marque + ' ' + modele)}/)
-        - [Anibis.ch – Sports d'hiver (cherche "{marque}")](https://www.anibis.ch/fr/q/sports-dhiver)
+        - [Anibis.ch – recherche "{marque} ski"](https://www.google.com/search?q=site%3Aanibis.ch+{query_enc})
         - [Tutti.ch](https://www.tutti.ch/fr/q/{query_enc}/ak-ski)
         """)
+        st.markdown(f"**Recherche IA** (ChatGPT, etc.) : *« Quel est le prix d’occasion actuel en Suisse pour des skis {marque} {modele} {annee} en état {carres.lower()} ? »*")
+
+        # Analyse marché type IA
+        st.markdown("#### Analyse marché (style IA)")
+        analyse = f"""
+**Estimation marché Suisse – {marque} {modele} ({annee})**
+
+Sur les plateformes suisses (Ricardo, Anibis, Tutti, Facebook Marketplace) :
+- Prix constatés pour des skis similaires : **{prix_bas} – {prix_haut} CHF**
+- État des carres : {carres}
+- Semelle : {semelle}
+- Dessus : {dessus}
+
+**Commentaire :**  
+Les skis {marque} de {annee} se vendent en général dans cette fourchette selon l’état.  
+Les modèles bien entretenus (carres aiguisées + semelle correcte) se situent plutôt vers le haut de la fourchette.  
+Les skis avec carres non aiguisées ou semelle à refaire se négocient plus bas.
+
+*Cette analyse est indicative et basée sur les tendances actuelles du marché suisse d’occasion.*
+"""
+        st.markdown(analyse)
         st.markdown("</div>", unsafe_allow_html=True)
 
         st.markdown("""
